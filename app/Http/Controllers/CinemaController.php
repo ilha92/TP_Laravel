@@ -2,55 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Distributeur;
 use App\Models\Film;
 use App\Models\Genre;
-use App\Models\Distributeur;
 
 class CinemaController extends Controller
 {
-    function films()
+    public function films()
     {
-        //$films = Film::paginate(10);
-
-        // LAZY LOADING
-        //$films = Film::all();
-        // EAGER LAODING
         $films = Film::with('genre')->paginate(10);
 
-
-
-        return view('films', ['films'=>$films]);
+        return view('films', ['films' => $films]);
     }
 
-    function film(Request $request)
+    public function film($id)
     {
-        $film = Film::FindOrFail($request->id);
-        return view('film', ['film'=>$film]);
+        $film = Film::with(['genre', 'distributeur'])->findOrFail($id);
+
+        return view('film', ['film' => $film]);
     }
 
-    function genres()
+    public function genres()
     {
-        $genres = Genre::all();
-        return view('genres', ['genres'=>$genres]);
+        return view('genres', ['genres' => Genre::orderBy('nom')->get()]);
     }
 
-    function genre(Request $request)
+    public function genre($id)
     {
-        $genre = Genre::FindOrFail($request->id);
-        return view('genre', ['genre'=>$genre]);
+        $genre = Genre::with('films')->findOrFail($id);
+
+        return view('genre', ['genre' => $genre]);
     }
 
-    function distributeurs()
+    public function distributeurs()
     {
-        $distributeurs = Distributeur::all();
-        return view('distributeurs', ['distributeurs'=>$distributeurs]);
+        return view('distributeurs', ['distributeurs' => Distributeur::orderBy('nom')->get()]);
     }
 
-    function distributeur(Request $request)
+    public function distributeur($id)
     {
-        $distributeur = Distributeur::FindOrFail($request->id);
-        return view('distributeur', ['distributeur'=>$distributeur]);
-    }
+        $distributeur = Distributeur::with('films')->findOrFail($id);
 
+        return view('distributeur', ['distributeur' => $distributeur]);
+    }
 }

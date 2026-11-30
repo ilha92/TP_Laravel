@@ -1,35 +1,22 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            The Wall
-        </h2>
+        <h2 class="font-semibold text-xl text-gray-800">Liste des films</h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    @if (session('status'))
-                        <div style="color:green;" class="alert alert-success">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-                    Liste des films
-                    <br>
-                <br>
-                <ul>
-    @foreach($films as $film)
-        <li>
-            - <a href="{{ route('film', $film->id_film) }}">{{ $film->titre }}</a>
-            @if(isset($film->genre))({{ $film->genre->nom }})@endif
-        </li>
-    @endforeach
-                </ul>
-                {{ $films->links() }}
+    <div class="max-w-7xl mx-auto p-6">
+        <div class="bg-white shadow-sm rounded-lg p-6">
+            <ul>
+                @foreach ($films as $film)
+                    <li>
+                        <a href="{{ route('film', $film->id_film) }}" class="text-indigo-600 hover:underline">{{ $film->titre }}</a>
+                        @if ($film->genre)
+                            (<a href="{{ route('genre', $film->id_genre) }}" class="hover:underline">{{ $film->genre->nom }}</a>)
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
 
-
-                </div>
-            </div>
+            <div class="mt-6">{{ $films->links() }}</div>
         </div>
     </div>
 </x-app-layout>

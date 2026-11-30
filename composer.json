@@ -1,0 +1,13 @@
+{
+    "require": {
+        "laravel/framework": "^13.44"
+    },
+    "require-dev": {
+        "laravel/sail": "^1.71"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
